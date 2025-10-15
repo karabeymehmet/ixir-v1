@@ -1,0 +1,74 @@
+/* Dosya Yolu: components/Header.module.css (Yaratıcı Güncelleme) */
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  /* Camsı Efekt (Glassmorphism) */
+  background-color: rgba(22, 27, 34, 0.7); /* Hafif opak arka plan */
+  backdrop-filter: blur(12px); /* Arkayı bulanıklaştır */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  text-decoration: none;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.2s;
+  font-size: 1rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+/* Aktif sayfa linki için stil */
+.nav a.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+
+.proButton {
+  background-color: transparent;
+  color: var(--accent-color);
+  font-weight: bold;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid var(--accent-color);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.proButton:hover {
+  background-color: var(--accent-color);
+  color: var(--background-dark);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
