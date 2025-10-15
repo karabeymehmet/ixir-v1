@@ -75,8 +75,10 @@ export default function HomePage() {
     const canvas = canvasRef.current;
     let gpuRenderer = 'Bilgi Alınamadı';
     if (canvas) {
-        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-        if (gl) {
+        const gl = canvas.getContext('webgl');
+        
+        // HATANIN DÜZELTİLDİĞİ YER: Sadece gl'nin WebGLRenderingContext olduğundan eminsek devam et
+        if (gl && gl instanceof WebGLRenderingContext) {
             const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
             if (debugInfo) {
                 gpuRenderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
@@ -132,8 +134,8 @@ export default function HomePage() {
   };
 
 
-  // === PERFORMANS TESTİ FONKSİYONLARI (Mevcut testlerinizle aynı) ===
-  const runMultiCoreCpuTest = async (): Promise<number> => { /* ... önceki kod ... */ 
+  // === PERFORMANS TESTİ FONKSİYONLARI ===
+  const runMultiCoreCpuTest = async (): Promise<number> => { 
     return new Promise(resolve => {
       const coreCount = navigator.hardwareConcurrency || 4;
       let totalScore = 0;
@@ -168,7 +170,7 @@ export default function HomePage() {
       workers.forEach(w => w.postMessage('start'));
     });
   };
-  const runRamTest = (): number => { /* ... önceki kod ... */ 
+  const runRamTest = (): number => {
     const bufferSize = 1024 * 1024 * 256; // 256MB
     const buffer = new Uint8Array(bufferSize);
     const startTime = performance.now();
@@ -179,7 +181,7 @@ export default function HomePage() {
     const duration = endTime - startTime;
     return Math.round((bufferSize / (1024 * 1024)) / (duration / 1000));
   };
-  const runGpuTest = async (): Promise<number> => { /* ... önceki kod ... */ 
+  const runGpuTest = async (): Promise<number> => {
       return new Promise((resolve) => {
           const canvas = canvasRef.current;
           if (!canvas) return resolve(0);
@@ -201,7 +203,7 @@ export default function HomePage() {
           render();
       });
   };
-  const runStorageTest = async (): Promise<number> => { /* ... önceki kod ... */ 
+  const runStorageTest = async (): Promise<number> => { 
         try {
             if (!('caches' in window)) return 0;
             const dataSize = 1024 * 1024 * 10; // 10MB
